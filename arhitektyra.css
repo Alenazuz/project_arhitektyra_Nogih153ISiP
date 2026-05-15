@@ -1,0 +1,219 @@
+/*тема*/
+:root {
+ --bg-color: #f9f7f3;
+ --text-color: #663a82;
+ --header-bg: #bca0dc;
+ --footer-bg: #bca0dc;
+ --link-color: white;
+ --section-bg: transparent;
+}
+
+[data-theme="dark"] {
+ --bg-color: #1a1a1a;
+ --text-color: white;
+ --header-bg: #362953;
+ --footer-bg: #4a3a6d;
+ --link-color: #2b0b31;
+ --section-bg: #19191a;
+}
+
+/* Общие стили */
+* {
+ margin: 0; /*обнуляет внешние и внутренние пробелы */
+ padding: 0;
+ box-sizing: border-box; /* меняет модель расчера размеров*/
+}
+
+body {
+ font-family: 'Georgia'; /*шрифт*/
+ line-height: 1.6; /*интервал*/
+ color:var(--text-color);
+ background-color: var(--bg-color);
+}
+
+header {
+ background:var(--header-bg);/*фон шапки*/
+ color: var(--link-color); /*текст внутри шапки*/
+ padding: 2rem 0; /*вертикальный отступ 2rem, горизонтальный 0*/
+ text-align: center; /*по центру*/
+}
+
+.top {
+ font-size: 2.5rem; /*размер шрифта*/
+ margin-bottom: 1rem; /*отступ снизу*/
+ font-weight: normal; /*носыщенность*/
+ letter-spacing: 0.1em; /*увеличение межбуквенного интервала*/
+}
+
+nav ul {
+ list-style: none; /*убирает точки в списке*/
+ display: flex; /*макет для элементов списка*/
+ justify-content: center; /*выравнивает по горизонтали и центру*/
+ gap: 2rem; /*расстояние между пунктами меню*/
+ flex-wrap: wrap; /*перенос слова при нехватки места в строке*/
+}
+
+.nav_menu a {
+ color: var(--link-color); /*цвет ссылки*/
+ text-decoration: none; /*убарает подчёркивание ссылок*/
+ font-size: 1.1rem; /*размер шрифта ссылки*/
+ padding: 0.5rem 1rem; /*внутренние отступы*/
+ border-radius: 4px; /*скругленные кнопки*/
+ transition: background-color 0.3s; /*изменение цвета при наведении*/
+}
+
+.nav_menu a:hover { /*hover - псевдокласс, срабатывает на курсор мышики*/
+ background-color: rgba(255, 255, 255, 0.2); /*появляется полупрозрачный белый фон*/
+}
+
+main {
+ padding: 2rem; /*отступ внутри основного контента*/
+ max-width: 1200px; /*максимальная ширина блока**/
+ margin: 0 auto; /*делает блок по центру, горизонтально*/
+}
+
+section {
+ text-align: center; /*выравнивание текста по центру внутри сектора*/
+ margin-bottom: 2rem; /*отступ снизу*/
+}
+.last-page {
+ display: flex; 
+ justify-content: center;/*централизуетп о вертикали и горизонтали*/
+ align-items: center; 
+ min-height: 100vh; /*минимальная высота блока*/
+ background: linear-gradient(135deg, #bca0dc, #9a7cbd); /*градиентный фон*/
+ text-align: center;
+}
+
+.image-wrapper { /*ограничивает ширину контейнера*/
+ max-width: 80%;
+}
+
+.image-wrapper  {
+ max-width: 100%; /*максивальный процент занимаемости картинки*/
+ height: auto; /*высота подстраивается сама*/
+ border-radius: 12px; /*граница радиуса*/
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /*тень*/
+}
+
+.image-caption {
+ color: white; /*надпись*/
+ font-size: 1.8rem; /*шрифт*/
+ margin-top: 20px; /*отступ вверх*/
+ font-weight: bold; /*жирный шрифт*/
+ text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /*тень*/
+}
+
+
+/*круглых картинки */
+.pap {
+ width: 100px;
+ height: 100px; 
+ border-radius: 50%; /*делает картинки круглыми*/
+ object-fit: cover; /*обрезаем изображение*/
+}
+
+/*двухколоночное расположения картинок*/
+.image-container {
+ display: flex;
+ gap: 15px; /*расстояние между элементами*/
+ justify-content: center; /*центрируем картинки*/
+}
+
+.image-container {
+ flex: 1 1 45%; /*растягиваемся на 48% ширины, даём возможность сжиматься */
+ min-width: 250px; /*минимальная ширина картинки */
+ height: auto;
+ border-radius: 150px; /*скругление углов */
+ transition: transform 0.3s ease;
+}
+
+.image-container :hover {
+ transform: scale(1.03); /*лёгкое увеличение при наведении*/
+}
+
+.auf {
+ font-size: 1.4rem; /*размер шрифта*/
+ margin-bottom: 1.5rem; /*отступ снизу*/
+ color: color: var(--text-color);
+ font-style: italic; /*курсивное начертание*/
+}
+
+.sekt {
+ width: 100%;
+ height: auto; /*исправляет некорректное значение*/
+}
+
+footer {
+ background-color:var(--footer-bg);/*фон подвала*/
+ color:var(--link-color);/*текст*/
+ text-align: center; /*выравнивание текста по центру*/
+ padding: 1.5rem 0; /*вертикальный отступ внутри подвала*/
+ margin-top: 2rem; /*отстп сверху*/
+ width: 100%;
+}
+
+.footer-text {
+ font-size: 0.9rem; /*размер шрифта*/
+}
+
+/* Адаптивность */
+@media (max-width: 768px){/*менеят стиль для экранов шириной до 768*/
+ .top {
+ font-size: 2rem; /*уменьшает размер заголовка*/
+ }
+ 
+ nav ul {
+ flex-direction: column; /*меняет направление с горизонтального на вертикальное*/
+ align-items: center; /*делает меню по центру, горизонтали*/
+ }
+ 
+ .nav_menu {
+ margin: 0.5rem 0; /*вертикальный отступ*/
+ }
+ 
+ main {
+ padding: 1rem; /*уменьшает внутреннй отступ основного контента*/
+ }
+ 
+ /*на телефонах одна колонка*/
+ .image-container {
+ flex: 1 1 100%; /*одна картинка в строке*/
+ min-width: auto; /*отключает минимальную ширину*/
+ }
+}
+#theme-toggle {
+ position: absolute;
+ top: 1rem;
+ right: 1rem;
+ background: none;
+ border: 1px solid var(--text-color);
+ color: var(--text-color);
+ padding: 0.5rem 1rem;
+ border-radius: 20px;
+ cursor: pointer;
+ font-size: 1rem;
+ transition: all 0.3s ease;
+ z-index: 100;
+}
+
+#theme-toggle:hover {
+ background-color: rgba(188, 160, 220, 0.2);
+ transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+ #theme-toggle {
+ position: static;
+ margin-top: 1rem;
+ display: block;
+ width: fit-content;
+ margin-left: auto;
+ }
+}
+body {
+ transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+header, footer { transition: background-color 0.5s ease;
+}
